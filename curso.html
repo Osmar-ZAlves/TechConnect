@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso - TechConnect</title>
+    <meta name="description" content="Conheça o conteúdo do curso, veja as aulas e acompanhe o seu progresso na TechConnect.">
+    <meta name="theme-color" content="#0a1428">
+    <meta property="og:title" content="TechConnect - Cursos de programação gratuitos">
+    <meta property="og:description" content="Conheça o conteúdo do curso, veja as aulas e acompanhe o seu progresso na TechConnect.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230a1428'/%3E%3Cg stroke='%2300b4ff' stroke-width='2' fill='none' stroke-linecap='round'%3E%3Ccircle cx='6' cy='12' r='1.5'/%3E%3Ccircle cx='18' cy='6' r='1.5'/%3E%3Ccircle cx='18' cy='18' r='1.5'/%3E%3Cpath d='M7.5 12L16.5 6.5M7.5 12L16.5 17.5'/%3E%3C/g%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        // Aplica o tema salvo antes da página aparecer (evita piscar).
+        document.documentElement.classList.add("js");
+        document.documentElement.dataset.tema = localStorage.getItem("tc_tema")
+            || (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro");
+    </script>
+</head>
+<body>
+    <noscript><p style="padding:16px;text-align:center">Ative o JavaScript para usar a TechConnect.</p></noscript>
+    <!-- Página: detalhes de um curso (aulas e progresso). Cabeçalho e rodapé são montados pelo script.js -->
+    <div id="site-header"></div>
+
+    <!-- Conteúdo preenchido pelo script.js conforme o endereço (?id=... ou ?curso=...&aula=...) -->
+    <main id="curso"></main>
+
+    <div id="site-footer"></div>
+
+    <!-- Scripts, nesta ordem: dados -> aulas -> videoaulas -> lógica do site -->
+    <script src="data.js"></script>
+    <script src="aulas.js"></script>
+    <script src="videos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

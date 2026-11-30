@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechConnect - Cursos e aulas de informática</title>
+    <meta name="description" content="Aprenda programação e informática de graça, no seu ritmo. Cursos de lógica, Python, HTML, CSS, JavaScript, Git, banco de dados e mais.">
+    <meta name="theme-color" content="#0a1428">
+    <meta property="og:title" content="TechConnect - Cursos de programação gratuitos">
+    <meta property="og:description" content="Aprenda programação e informática de graça, no seu ritmo. Cursos de lógica, Python, HTML, CSS, JavaScript, Git, banco de dados e mais.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230a1428'/%3E%3Cg stroke='%2300b4ff' stroke-width='2' fill='none' stroke-linecap='round'%3E%3Ccircle cx='6' cy='12' r='1.5'/%3E%3Ccircle cx='18' cy='6' r='1.5'/%3E%3Ccircle cx='18' cy='18' r='1.5'/%3E%3Cpath d='M7.5 12L16.5 6.5M7.5 12L16.5 17.5'/%3E%3C/g%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        // Aplica o tema salvo antes da página aparecer (evita piscar).
+        document.documentElement.classList.add("js");
+        document.documentElement.dataset.tema = localStorage.getItem("tc_tema")
+            || (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro");
+    </script>
+</head>
+<body>
+    <noscript><p style="padding:16px;text-align:center">Ative o JavaScript para usar a TechConnect.</p></noscript>
+    <!-- Cabeçalho: montado pelo script.js (igual em todas as páginas) -->
+    <div id="site-header"></div>
+
+    <main>
+        <!-- 1. HERO: título, botões e janela de código -->
+        <section class="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Aprenda programação
+                        <span class="text-highlight">de forma simples e gratuita</span>
+                    </h1>
+                    <p class="hero-text">
+                        A TechConnect é uma plataforma gratuita para você aprender
+                        programação e informática no seu ritmo, com conteúdo direto ao ponto.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="cursos.html" class="btn-hero">
+                            Ver cursos
+                            <span class="material-symbols-outlined icon-sm">arrow_forward</span>
+                        </a>
+                        <a href="#por-que" class="btn-hero-outline">Como funciona</a>
+                    </div>
+
+                    <ul class="hero-features">
+                        <li class="hero-feature">
+                            <span class="feature-icon"><span class="material-symbols-outlined">menu_book</span></span>
+                            <div><strong>10 cursos</strong><small>100% gratuitos</small></div>
+                        </li>
+                        <li class="hero-feature">
+                            <span class="feature-icon feature-icon-green"><span class="material-symbols-outlined">signal_cellular_alt</span></span>
+                            <div><strong>Para iniciantes</strong><small>Conteúdo simples</small></div>
+                        </li>
+                        <li class="hero-feature">
+                            <span class="feature-icon"><span class="material-symbols-outlined">verified_user</span></span>
+                            <div><strong>Seu ritmo</strong><small>Estude quando quiser</small></div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="code-window" aria-hidden="true">
+                    <div class="code-bar"><i></i><i></i><i></i>&nbsp;aprender.js</div>
+<pre><span class="code-palavra">function</span> <span class="code-funcao">aprender</span>(curso) {
+  <span class="code-palavra">for</span> (<span class="code-palavra">let</span> aula = 1; aula &lt;= curso.aulas; aula++) {
+    <span class="code-funcao">estudar</span>(aula);
+  }
+  <span class="code-palavra">return</span> <span class="code-texto">"Você programou!"</span>;
+}</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. NÚMEROS: valores preenchidos pelo script.js a partir do data.js -->
+        <section class="numeros">
+            <div class="container numeros-grid">
+                <div><strong id="n-cursos">0</strong><span>cursos</span></div>
+                <div><strong id="n-aulas">0</strong><span>aulas</span></div>
+                <div><strong id="n-trilhas">0</strong><span>trilhas</span></div>
+                <div><strong>R$ 0</strong><span>para estudar</span></div>
+            </div>
+        </section>
+
+        <!-- 3. CURSOS EM DESTAQUE: carrossel; os cards são criados pelo script.js -->
+        <section class="courses">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Cursos em destaque</h2>
+                    <a href="cursos.html" class="link-arrow">
+                        Ver todos os cursos
+                        <span class="material-symbols-outlined icon-sm">arrow_forward</span>
+                    </a>
+                </div>
+
+                <div class="carousel">
+                    <div class="course-list" id="course-list"></div>
+
+                    <button class="carousel-btn carousel-prev oculto" id="btn-prev" aria-label="Cursos anteriores">
+                        <span class="material-symbols-outlined">chevron_left</span>
+                    </button>
+                    <button class="carousel-btn carousel-next" id="btn-next" aria-label="Próximos cursos">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TRILHAS: atalhos que filtram a página de cursos -->
+        <section class="tracks" style="padding-top: 0;">
+            <div class="container">
+                <h2 class="section-title">Escolha sua trilha</h2>
+                <div class="tracks-grid">
+                    <a class="track" href="cursos.html?trilha=Programação"><span class="material-symbols-outlined">code</span>Programação</a>
+                    <a class="track" href="cursos.html?trilha=Web"><span class="material-symbols-outlined">web</span>Web</a>
+                    <a class="track" href="cursos.html?trilha=Dados"><span class="material-symbols-outlined">database</span>Dados</a>
+                    <a class="track" href="cursos.html?trilha=Infraestrutura"><span class="material-symbols-outlined">lan</span>Infraestrutura</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. POR QUE ESTUDAR AQUI -->
+        <section class="why" id="por-que">
+            <div class="container">
+                <h2 class="section-title">Por que estudar aqui?</h2>
+                <div class="why-grid">
+                    <div class="why-item">
+                        <span class="material-symbols-outlined why-icon">group</span>
+                        <div><h3>Para todos</h3><p>Conteúdo feito para iniciantes, de forma clara e acessível.</p></div>
+                    </div>
+                    <div class="why-item">
+                        <span class="material-symbols-outlined why-icon why-icon-green">redeem</span>
+                        <div><h3>Totalmente gratuito</h3><p>Todos os cursos são 100% gratuitos.</p></div>
+                    </div>
+                    <div class="why-item">
+                        <span class="material-symbols-outlined why-icon">track_changes</span>
+                        <div><h3>Foco no aprendizado</h3><p>Aulas práticas e objetivas para você aprender de verdade.</p></div>
+                    </div>
+                    <div class="why-item">
+                        <span class="material-symbols-outlined why-icon why-icon-green">route</span>
+                        <div><h3>Seu ritmo</h3><p>Estude quando e onde quiser, sem pressão.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PERGUNTAS FREQUENTES (details/summary, sem JavaScript) -->
+        <section class="faq" id="faq">
+            <div class="container">
+                <h2 class="section-title">Perguntas frequentes</h2>
+                <div class="faq-lista">
+                    <details class="faq-item">
+                        <summary>Os cursos são realmente gratuitos?</summary>
+                        <p>Sim. Todos os cursos e aulas da TechConnect são 100% gratuitos.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Preciso de experiência para começar?</summary>
+                        <p>Não. Os cursos de Iniciante partem do zero. Uma boa sequência é Lógica de Programação, depois Python ou HTML e CSS.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Preciso criar uma conta?</summary>
+                        <p>Para assistir às aulas e salvar o seu progresso, sim. A conta é gratuita e leva menos de um minuto.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Onde fica salvo o meu progresso?</summary>
+                        <p>No navegador do aparelho em que você estudou. Se trocar de computador ou celular, o progresso não vai junto.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Recebo certificado?</summary>
+                        <p>Sim. Ao concluir todas as aulas de um curso, a página do curso libera um certificado que você pode imprimir ou salvar em PDF.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Como falo com a equipe?</summary>
+                        <p>Na seção de contato logo abaixo você encontra os nomes de quem criou o site e as nossas redes.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTATO: equipe clicável (Instagram) e redes sociais, ambos criados pelo script.js -->
+        <section class="contato" id="contato">
+            <div class="container">
+                <h2 class="section-title">Contato</h2>
+                <p class="contato-texto">
+                    A TechConnect foi criada por estudantes. Conheça a equipe e fale com a gente pelas redes.
+                </p>
+
+                <ul class="equipe" id="equipe"></ul>
+
+                <div class="social-links contato-redes" id="redes-contato"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé: montado pelo script.js -->
+    <div id="site-footer"></div>
+
+    <!-- Scripts, nesta ordem: dados -> aulas -> videoaulas -> lógica do site -->
+    <script src="data.js"></script>
+    <script src="aulas.js"></script>
+    <script src="videos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
